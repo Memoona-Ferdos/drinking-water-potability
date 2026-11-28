@@ -48,12 +48,14 @@ if not running_inside_streamlit():
 # models/best_model.pkl is found. Works at any nesting depth.
 
 
-def find_project_root(start: Path) -> Path:
-    for folder in [start, *start.parents]:
-        if (folder / "models" / "best_model.pkl").exists():
-            return folder
-    # Nothing found: fall back so the error message shows a useful path.
-    return start
+from pathlib import Path
+import joblib
+
+BASE_DIR = Path(__file__).resolve().parent
+
+# Automatically finds best_model.pkl whether in root or models/
+MODEL_PATH = BASE_DIR / "best_model.pkl" if (BASE_DIR / "best_model.pkl").exists() else BASE_DIR / "models" / "best_model.pkl"
+DATA_PATH = BASE_DIR / "water_potability.csv" if (BASE_DIR / "water_potability.csv").exists() else BASE_DIR / "data" / "water_potability.csv"
 
 
 import os
