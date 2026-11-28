@@ -56,17 +56,24 @@ def find_project_root(start: Path) -> Path:
     return start
 
 
-BASE_DIR = find_project_root(Path(__file__).resolve().parent)
+import os
+import joblib
 
-DATA_PATH = BASE_DIR / "data" / "water_potability.csv"
+# Points directly to /mount/src/drinking-water-potability
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-MODEL_PATH = BASE_DIR / "models" / "best_model.pkl"
+# Checks both root and models/ subfolder automatically
+if os.path.exists(os.path.join(BASE_DIR, "best_model.pkl")):
+    MODEL_PATH = os.path.join(BASE_DIR, "best_model.pkl")
+else:
+    MODEL_PATH = os.path.join(BASE_DIR, "models", "best_model.pkl")
 
-REPORT_PATH = BASE_DIR / "reports"
+if os.path.exists(os.path.join(BASE_DIR, "water_potability.csv")):
+    DATA_PATH = os.path.join(BASE_DIR, "water_potability.csv")
+else:
+    DATA_PATH = os.path.join(BASE_DIR, "data", "water_potability.csv")
 
-FIGURE_PATH = REPORT_PATH / "figures"
-
-COMPARISON_PATH = REPORT_PATH / "model_comparison.csv"
+model = joblib.load(MODEL_PATH)
 
 
 # ==========================================================
