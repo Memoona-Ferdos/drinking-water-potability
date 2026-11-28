@@ -50,11 +50,9 @@ if not running_inside_streamlit():
 
 from pathlib import Path
 
-def load_model(model_path):
-    model_path = Path(model_path)  # Guarantees .exists() works even if a str was passed
-    if not model_path.exists():
-        raise FileNotFoundError(f"Model not found: {model_path}")
-    return joblib.load(model_path)
+BASE_DIR = Path(__file__).resolve().parent
+MODEL_PATH = BASE_DIR / "best_model.pkl" if (BASE_DIR / "best_model.pkl").exists() else BASE_DIR / "models" / "best_model.pkl"
+DATA_PATH = BASE_DIR / "water_potability.csv" if (BASE_DIR / "water_potability.csv").exists() else BASE_DIR / "data" / "water_potability.csv"
 
 # Automatically finds best_model.pkl whether in root or models/
 MODEL_PATH = BASE_DIR / "best_model.pkl" if (BASE_DIR / "best_model.pkl").exists() else BASE_DIR / "models" / "best_model.pkl"
