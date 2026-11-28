@@ -63,20 +63,35 @@ import os
 import joblib
 
 # Points directly to /mount/src/drinking-water-potability
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# ==========================================================
+# 1. PROJECT PATHS
+# ==========================================================
 
-# Checks both root and models/ subfolder automatically
-if os.path.exists(os.path.join(BASE_DIR, "best_model.pkl")):
-    MODEL_PATH = os.path.join(BASE_DIR, "best_model.pkl")
-else:
-    MODEL_PATH = os.path.join(BASE_DIR, "models", "best_model.pkl")
+BASE_DIR = Path(__file__).resolve().parent
 
-if os.path.exists(os.path.join(BASE_DIR, "water_potability.csv")):
-    DATA_PATH = os.path.join(BASE_DIR, "water_potability.csv")
-else:
-    DATA_PATH = os.path.join(BASE_DIR, "data", "water_potability.csv")
+MODEL_PATH = (
+    BASE_DIR / "best_model.pkl"
+    if (BASE_DIR / "best_model.pkl").exists()
+    else BASE_DIR / "models" / "best_model.pkl"
+)
 
-model = joblib.load(MODEL_PATH)
+DATA_PATH = (
+    BASE_DIR / "water_potability.csv"
+    if (BASE_DIR / "water_potability.csv").exists()
+    else BASE_DIR / "data" / "water_potability.csv"
+)
+
+COMPARISON_PATH = (
+    BASE_DIR / "model_comparison.csv"
+    if (BASE_DIR / "model_comparison.csv").exists()
+    else BASE_DIR / "reports" / "model_comparison.csv"
+)
+
+FIGURE_PATH = (
+    BASE_DIR / "reports" / "figures"
+    if (BASE_DIR / "reports" / "figures").exists()
+    else BASE_DIR / "reports"
+)
 
 
 # ==========================================================
