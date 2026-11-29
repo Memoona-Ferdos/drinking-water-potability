@@ -106,55 +106,82 @@ st.set_page_config(
 )
 
 # ==========================================================
-# 3. CUSTOM CSS (MOBILE & DARK-MODE SAFE)
+# 3. CUSTOM CSS (DARK THEME & MOBILE OPTIMIZED)
 # ==========================================================
 
 st.markdown("""
 <style>
 
-/* Force light background and dark readable text even when phone is in Dark Mode */
-.stApp, .main, [data-testid="stAppViewContainer"] {
-    background-color: #f4f8fb !important;
-    color: #0f172a !important;
+/* Deep slate-navy background across main screen and header */
+.stApp, .main, [data-testid="stAppViewContainer"], [data-testid="stHeader"] {
+    background-color: #0b1320 !important;
+    color: #f1f5f9 !important;
 }
 
+/* Slightly elevated dark surface for sidebar navigation */
 [data-testid="stSidebar"], [data-testid="stSidebarContent"] {
-    background-color: #eaf4f8 !important;
-    color: #0f172a !important;
+    background-color: #111c2e !important;
+    color: #f1f5f9 !important;
+    border-right: 1px solid #1e293b;
 }
 
-/* Ensure all paragraphs, labels, radio options, and captions stay dark */
+/* Crisp light text across all paragraphs, labels, lists, and radio buttons */
 .stApp p, .stApp span, .stApp label, .stApp li,
 [data-testid="stSidebar"] p,
 [data-testid="stSidebar"] span,
 [data-testid="stSidebar"] label,
 [data-testid="stMarkdownContainer"] p {
-    color: #0f172a !important;
+    color: #e2e8f0 !important;
 }
 
+/* Bright sky-blue headings for strong hierarchy on dark backgrounds */
 h1 {
-    color: #075985 !important;
+    color: #38bdf8 !important;
 }
 
 h2, h3 {
-    color: #0369a1 !important;
+    color: #7dd3fc !important;
 }
 
+/* Dark metric cards with subtle cyan border */
 div[data-testid="stMetric"] {
-    background-color: #ffffff !important;
-    color: #0f172a !important;
+    background-color: #152238 !important;
     padding: 15px;
     border-radius: 10px;
-    border: 1px solid #dbeafe;
+    border: 1px solid #1e3a5f;
 }
 
-div[data-testid="stMetric"] label,
+div[data-testid="stMetric"] label {
+    color: #94a3b8 !important;
+}
+
 div[data-testid="stMetric"] div {
-    color: #0f172a !important;
+    color: #f8fafc !important;
+}
+
+/* Dark styling for number inputs and selectboxes */
+div[data-baseweb="input"] > div,
+div[data-baseweb="select"] > div {
+    background-color: #152238 !important;
+    color: #f8fafc !important;
+    border-color: #334155 !important;
+}
+
+input {
+    color: #f8fafc !important;
+}
+
+/* Primary action buttons */
+button[kind="primary"], div.stFormSubmitButton > button {
+    background-color: #0284c7 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 8px;
 }
 
 </style>
 """, unsafe_allow_html=True)
+
 
 # ==========================================================
 # 3b. STREAMLIT VERSION COMPATIBILITY HELPERS
