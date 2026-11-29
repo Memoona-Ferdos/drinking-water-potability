@@ -1,11 +1,3 @@
-# ==========================================================
-# DRINKING WATER POTABILITY ASSESSMENT AND SAFETY PREDICTOR
-# Main Streamlit Application
-# ==========================================================
-# RUN THIS FILE WITH:   streamlit run app/app.py
-# (Do NOT run it with "python app.py" or the VS Code Run button.)
-# ==========================================================
-
 import sys
 
 import streamlit as st
@@ -810,5 +802,5 @@ st.divider()
 
 st.caption(
     "Drinking Water Potability Assessment and Safety Predictor | "
-    "AI & Mobile Robotics Academic Project"
+    "Municipal Water Filtration & Safety Certification Project"
 )
