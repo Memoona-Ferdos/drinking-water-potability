@@ -349,31 +349,26 @@ feature_units = {
 st.sidebar.title("💧 Water Predictor")
 
 st.sidebar.caption(
-    "AI & Mobile Robotics Project"
+    "Municipal Water Quality & Safety Screening"
 )
 
 page = st.sidebar.radio(
-
     "Navigate",
-
     [
         "Home",
         "Water Potability Predictor",
-        "🤖 Mobile Robot Mission Control",
         "Exploratory Data Analysis",
         "Model Performance"
     ]
-
 )
 
 st.sidebar.divider()
 
 st.sidebar.info(
-    "🤖 **AI & Mobile Robotics System**\n\n"
-    "- Edge Classifier: Best saved model\n"
-    "- Onboard Compute: Jetson / RPi (design)\n"
-    "- GCS Dashboard: Streamlit\n"
-    "- Headless mode: command-line script (optional)"
+    "🏛️ **Municipal Water Testing System**\n\n"
+    "- **Domain:** Municipal Filtration & Safety Certification\n"
+    "- **AI Techniques:** EDA + Decision Tree / Random Forest\n"
+    "- **Deployment:** Cloud Web & Android App"
 )
 
 
@@ -383,87 +378,64 @@ st.sidebar.info(
 
 if page == "Home":
 
-    st.title("💧 Drinking Water Potability Predictor")
+    st.title("💧 Drinking Water Potability Assessment and Safety Predictor")
 
     st.subheader(
-        "AI & Autonomous Mobile Robotics Environmental Screening System"
+        "AI-Driven Screening for Municipal Water Filtration & Safety Certification Testing"
     )
 
     st.write(
         """
-        Welcome to the **Drinking Water Potability Assessment & Autonomous Robotic Screening System**.
+        Welcome to the **Drinking Water Potability Assessment and Safety Predictor**.
 
-        This system combines **Machine Learning classification** with **Mobile Robotics Architecture**
-        for autonomous environmental water monitoring. An aquatic mobile robot (Unmanned Surface Vehicle - USV)
-        navigates water bodies, samples multi-parameter water quality sensors, and uses an onboard
-        edge AI classifier to make sampling and alerting decisions.
+        Designed for **municipal water filtration plants and safety certification workflows**,
+        this system applies **Exploratory Data Analysis (EDA)** and **Decision Tree / Random Forest**
+        classification to screen physicochemical water-quality measurements prior to formal
+        regulatory certification and distribution.
         """
     )
 
     st.divider()
 
     total_samples = len(df)
-
     total_features = len(features)
-
     missing_values = int(df[features].isnull().sum().sum())
-
-    potable_samples = int(
-        (df["Potability"] == 1).sum()
-    )
+    potable_samples = int((df["Potability"] == 1).sum())
 
     col1, col2, col3, col4 = st.columns(4)
 
-    col1.metric(
-        "Total Samples",
-        total_samples
-    )
-
-    col2.metric(
-        "Input Features",
-        total_features
-    )
-
-    col3.metric(
-        "Potable Class Samples",
-        potable_samples
-    )
-
-    col4.metric(
-        "Missing Measurements",
-        missing_values
-    )
+    col1.metric("Total Samples", total_samples)
+    col2.metric("Input Features", total_features)
+    col3.metric("Potable Class Samples", potable_samples)
+    col4.metric("Missing Measurements", missing_values)
 
     st.divider()
 
     st.subheader("Project Objectives")
 
     st.markdown("""
-    - Analyze water-quality measurements.
-    - Perform exploratory data analysis.
-    - Handle missing values using median imputation.
-    - Train Decision Tree and Random Forest classifiers.
-    - Compare model performance.
-    - Predict the dataset potability class for new measurements.
-    - Demonstrate how the classifier supports a mobile-robot sampling mission (simulation).
+- Perform **Exploratory Data Analysis (EDA)** on municipal water-quality parameters.
+- Handle missing sensor and lab measurements using **median imputation**.
+- Train and compare **Decision Tree** and **Random Forest** classifiers.
+- Provide rapid **pre-certification potability screening** for post-filtration water batches.
+- Deliver accessible cross-platform testing via web and Android mobile interfaces.
     """)
 
     st.subheader("Machine Learning Workflow")
 
     st.info(
-        "Dataset → Preprocessing → Train/Test Split → "
-        "Machine Learning → Evaluation → Prediction"
+        "Water Quality Dataset → Median Imputation → Train/Test Split → "
+        "Decision Tree & Random Forest → Model Evaluation → Safety Screening"
     )
 
-    st.subheader("Input Water Quality Parameters")
+    st.subheader("Monitored Physicochemical Parameters")
 
     st.write(", ".join(feature_labels.values()))
 
     st.warning(
-        "This is an educational machine-learning screening tool. "
-        "Its predictions do not establish whether water is safe "
-        "to drink. Actual drinking-water safety requires "
-        "appropriate laboratory testing and regulatory assessment."
+        "This is a machine-learning pre-screening tool for municipal water quality assessment. "
+        "It supports preliminary filtration checks but does not replace mandatory microbiological "
+        "and regulatory laboratory certification tests."
     )
 
 
@@ -596,243 +568,6 @@ elif page == "Water Potability Predictor":
             "a guarantee of safety. Obtain appropriate laboratory "
             "testing before making drinking-water decisions."
         )
-
-
-# ==========================================================
-# 8b. MOBILE ROBOT MISSION CONTROL & TELEMETRY (SIMULATION)
-# ==========================================================
-
-elif page == "🤖 Mobile Robot Mission Control":
-
-    st.title("🤖 Autonomous Aquatic Mobile Robot - Mission Control")
-
-    st.subheader(
-        "Environmental Monitoring Surface Drone (USV) & Edge AI Ground Station"
-    )
-
-    st.info(
-        "**Simulation notice:** No real robot is connected. Waypoints, "
-        "battery, speed, signal and depth are illustrative demo values, "
-        "and the water readings are rows taken from the training dataset "
-        "to show how the classifier would drive robot decisions."
-    )
-
-    st.markdown("""
-    In an **AI & Mobile Robotics** deployment, this water potability model would run directly
-    on an **autonomous Unmanned Surface Vehicle (USV)** or aquatic rover navigating lakes,
-    reservoirs, or treatment facilities.
-
-    The robot samples environmental sensors, runs edge classification locally
-    (no cloud latency), and decides whether to trigger a physical water sampling pump
-    or flag a contamination zone.
-    """)
-
-    st.divider()
-
-    st.subheader("📍 Autonomous Patrol Mission & Telemetry")
-
-    # Simulated patrol waypoints
-    mission_waypoints = [
-        {
-            "id": 1,
-            "name": "Reservoir North Inlet",
-            "lat": 33.7490,
-            "lon": -84.3880,
-            "speed": 1.2,
-            "battery": 98,
-            "signal": -62,
-            "depth": 4.5
-        },
-        {
-            "id": 2,
-            "name": "Industrial Runoff Confluence",
-            "lat": 33.7498,
-            "lon": -84.3865,
-            "speed": 1.0,
-            "battery": 94,
-            "signal": -65,
-            "depth": 3.8
-        },
-        {
-            "id": 3,
-            "name": "Central Aeration Basin",
-            "lat": 33.7512,
-            "lon": -84.3842,
-            "speed": 1.4,
-            "battery": 90,
-            "signal": -60,
-            "depth": 8.2
-        },
-        {
-            "id": 4,
-            "name": "Recreational Shore Zone",
-            "lat": 33.7530,
-            "lon": -84.3820,
-            "speed": 1.1,
-            "battery": 86,
-            "signal": -68,
-            "depth": 2.1
-        },
-        {
-            "id": 5,
-            "name": "Potable Water Extraction Intake",
-            "lat": 33.7545,
-            "lon": -84.3800,
-            "speed": 0.8,
-            "battery": 82,
-            "signal": -58,
-            "depth": 11.0
-        }
-    ]
-
-    # Pre-select representative sensor rows from the dataset
-    p0_samples = df[df["Potability"] == 0].head(2)
-    p1_samples = df[df["Potability"] == 1].head(3)
-
-    sample_rows = [
-        p1_samples.iloc[0],
-        p0_samples.iloc[0],
-        p1_samples.iloc[1],
-        p0_samples.iloc[1],
-        p1_samples.iloc[2]
-    ]
-
-    selected_wp_name = st.selectbox(
-        "Select Mobile Robot Waypoint / Target Station:",
-        [f"Waypoint {wp['id']}: {wp['name']}" for wp in mission_waypoints]
-    )
-
-    wp_idx = int(
-        selected_wp_name.split(":")[0].replace("Waypoint", "").strip()
-    ) - 1
-
-    current_wp = mission_waypoints[wp_idx]
-
-    current_sensor_row = sample_rows[wp_idx]
-
-    # Telemetry metrics row
-    m_col1, m_col2, m_col3, m_col4, m_col5 = st.columns(5)
-
-    m_col1.metric(
-        "Robot Battery",
-        f"{current_wp['battery']}%",
-        delta=f"-{100 - current_wp['battery']}%"
-    )
-    m_col2.metric("Cruising Speed", f"{current_wp['speed']} m/s")
-    m_col3.metric("Water Depth", f"{current_wp['depth']} m")
-    m_col4.metric("LoRa Signal", f"{current_wp['signal']} dBm")
-    m_col5.metric("GPS Status", "3D RTK Fix", delta="12 Sats")
-
-    # Map visualization
-    map_df = pd.DataFrame([
-        {"lat": wp["lat"], "lon": wp["lon"]} for wp in mission_waypoints
-    ])
-
-    st.caption("🗺️ **Patrol Route GPS Map** (simulated waypoints):")
-
-    st.map(map_df, zoom=14)
-
-    st.divider()
-
-    # Sensor telemetry readings
-    st.subheader(f"📊 Telemetry Stream from {current_wp['name']}")
-
-    # Missing sensor values fall back to the dataset median
-    current_features_dict = {
-        feat: (
-            float(current_sensor_row[feat])
-            if pd.notnull(current_sensor_row[feat])
-            else float(df[feat].median())
-        )
-        for feat in features
-    }
-
-    sensor_display_df = pd.DataFrame([
-        {
-            "Parameter": feature_labels[f],
-            "Telemetry Value": f"{current_features_dict[f]:.3f}",
-            "Unit": feature_units[f],
-            "Dataset Median": f"{float(df[f].median()):.3f}"
-        }
-        for f in features
-    ])
-
-    show_dataframe(sensor_display_df)
-
-    # Edge AI inference
-    input_sample = pd.DataFrame([current_features_dict], columns=features)
-
-    robot_pred = int(model.predict(input_sample)[0])
-
-    robot_probs = model.predict_proba(input_sample)[0]
-
-    st.subheader("⚡ Onboard Edge AI Inference & Robotic Decision")
-
-    res_col1, res_col2 = st.columns([1, 1])
-
-    with res_col1:
-
-        if robot_pred == 1:
-
-            st.success("### ✅ CLASSIFICATION: POTABLE (1)")
-
-            st.markdown(f"""
-            - **Model confidence:** `{robot_probs[1]*100:.1f}%`
-            - **Status:** Readings fall in the dataset's potable class.
-            - **🤖 Planned robotic action:**
-              - Engage the 12V peristaltic sampling pump for 10 seconds
-              - Index the sampling carousel to bottle #{current_wp['id']}
-              - Log the timestamped GPS waypoint as a candidate clean source
-            """)
-
-        else:
-
-            st.error("### ⚠️ CLASSIFICATION: NON-POTABLE (0)")
-
-            st.markdown(f"""
-            - **Model confidence:** `{robot_probs[0]*100:.1f}%`
-            - **Status:** Readings fall in the dataset's non-potable class.
-            - **🤖 Planned robotic action:**
-              - Skip bottle storage (preserve clean sample containers)
-              - Flag the GPS coordinates as a possible hazard hotspot
-              - Send a high-priority alert to the Ground Control Station
-            """)
-
-    with res_col2:
-
-        st.write("**Classifier Confidence Distribution:**")
-
-        prob_chart_df = pd.DataFrame({
-            "Classification": ["Non-Potable (Hazard)", "Potable (Safe)"],
-            "Probability": [robot_probs[0], robot_probs[1]]
-        })
-
-        st.bar_chart(prob_chart_df.set_index("Classification"))
-
-    st.warning(
-        "Educational simulation only. A 'potable' classification does not "
-        "mean the water is safe to drink; confirm with laboratory testing."
-    )
-
-    st.divider()
-
-    # Terminal vs app deployment
-    st.subheader("💡 Deployment Design: Robot Edge vs. Ground Station")
-
-    st.markdown("""
-    A deployed system would use two complementary environments:
-
-    1. **Headless robot edge (command line):**
-       - A small Python script runs on the Raspberry Pi / Jetson with no display.
-       - Low power use, no UI overhead, fast inference.
-       - It loads `models/best_model.pkl` and classifies each sensor reading.
-
-    2. **Ground Control Station (this Streamlit dashboard):**
-       - Runs on the operator's laptop or base station.
-       - Would receive telemetry from the robot over LoRa / Wi-Fi / 4G.
-       - Provides maps, charts, statistical summaries and manual override controls.
-    """)
-
 
 # ==========================================================
 # 9. EXPLORATORY DATA ANALYSIS
