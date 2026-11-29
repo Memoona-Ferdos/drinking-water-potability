@@ -105,7 +105,6 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-
 # ==========================================================
 # 3. CUSTOM CSS (MOBILE & DARK-MODE SAFE)
 # ==========================================================
@@ -156,41 +155,6 @@ div[data-testid="stMetric"] div {
 
 </style>
 """, unsafe_allow_html=True)
-
-
-# ==========================================================
-# 3. CUSTOM CSS
-# ==========================================================
-
-st.markdown("""
-<style>
-
-.main {
-    background-color: #f4f8fb;
-}
-
-[data-testid="stSidebar"] {
-    background-color: #eaf4f8;
-}
-
-h1 {
-    color: #075985;
-}
-
-h2, h3 {
-    color: #0369a1;
-}
-
-div[data-testid="stMetric"] {
-    background-color: white;
-    padding: 15px;
-    border-radius: 10px;
-    border: 1px solid #dbeafe;
-}
-
-</style>
-""", unsafe_allow_html=True)
-
 
 # ==========================================================
 # 3b. STREAMLIT VERSION COMPATIBILITY HELPERS
