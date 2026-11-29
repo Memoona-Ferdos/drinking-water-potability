@@ -82,7 +82,7 @@ COMPARISON_PATH = (
 FIGURE_PATH = (
     BASE_DIR / "reports" / "figures"
     if (BASE_DIR / "reports" / "figures").exists()
-    else BASE_DIR / "reports"
+    else (BASE_DIR / "reports" if (BASE_DIR / "reports").exists() else BASE_DIR)
 )
 
 
