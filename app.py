@@ -24,7 +24,7 @@ def running_inside_streamlit() -> bool:
         from streamlit.runtime.scriptrunner import get_script_run_ctx
         return get_script_run_ctx() is not None
     except Exception:
-        return True  # If detection fails, do not block the app.
+        return True  
 
 
 if not running_inside_streamlit():
