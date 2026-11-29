@@ -101,9 +101,61 @@ FIGURE_PATH = (
 st.set_page_config(
     page_title="Water Potability Predictor",
     page_icon="💧",
-    layout="wide",
-    initial_sidebar_state="expanded"
+    layout="centered",
+    initial_sidebar_state="collapsed"
 )
+
+
+# ==========================================================
+# 3. CUSTOM CSS (MOBILE & DARK-MODE SAFE)
+# ==========================================================
+
+st.markdown("""
+<style>
+
+/* Force light background and dark readable text even when phone is in Dark Mode */
+.stApp, .main, [data-testid="stAppViewContainer"] {
+    background-color: #f4f8fb !important;
+    color: #0f172a !important;
+}
+
+[data-testid="stSidebar"], [data-testid="stSidebarContent"] {
+    background-color: #eaf4f8 !important;
+    color: #0f172a !important;
+}
+
+/* Ensure all paragraphs, labels, radio options, and captions stay dark */
+.stApp p, .stApp span, .stApp label, .stApp li,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label,
+[data-testid="stMarkdownContainer"] p {
+    color: #0f172a !important;
+}
+
+h1 {
+    color: #075985 !important;
+}
+
+h2, h3 {
+    color: #0369a1 !important;
+}
+
+div[data-testid="stMetric"] {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #dbeafe;
+}
+
+div[data-testid="stMetric"] label,
+div[data-testid="stMetric"] div {
+    color: #0f172a !important;
+}
+
+</style>
+""", unsafe_allow_html=True)
 
 
 # ==========================================================
