@@ -627,26 +627,6 @@ elif page == "🤖 Mobile Robot Mission Control":
     or flag a contamination zone.
     """)
 
-    # Robot Architecture Expander
-    with st.expander("🛠️ Mobile Robot Hardware & System Architecture", expanded=False):
-        arch_col1, arch_col2 = st.columns(2)
-        with arch_col1:
-            st.markdown("""
-            **Proposed Hardware & Compute:**
-            - **Chassis:** Twin-pontoon catamaran USV (differential thrust)
-            - **Processor:** Raspberry Pi 5 / NVIDIA Jetson Nano running Linux
-            - **Microcontroller:** ESP32 / STM32 for motor control & sensor I2C/SPI
-            - **Comms Link:** 915 MHz LoRa Telemetry + 4G LTE Ground Station fallback
-            """)
-        with arch_col2:
-            st.markdown("""
-            **Proposed Sensor & Actuator Payload:**
-            - **Sensors:** Multi-parameter probe (pH, EC conductivity, turbidity, TDS)
-            - **Actuators:** 4x Servo-actuated sample collection bottles
-            - **Sampling Pump:** 12V Peristaltic intake pump (50 mL/min)
-            - **Navigation:** RTK-GPS + IMU (inertial waypoint navigation)
-            """)
-
     st.divider()
 
     st.subheader("📍 Autonomous Patrol Mission & Telemetry")
